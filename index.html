@@ -3,905 +3,425 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Solarthon CRM · 外贸客户管理系统</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<title>Foreign Trade Customer Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
-/* === RESET & VARIABLES === */
+/* === CSS_START === */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --font:'Inter','Noto Sans SC',sans-serif;
-  --mono:'JetBrains Mono',monospace;
-  --radius:10px;--radius-sm:6px;--radius-lg:16px;
-  --transition:0.2s cubic-bezier(0.4,0,0.2,1);
-
-  /* Light theme */
-  --bg:#f5f6f8;--surface:#ffffff;--border:#e8eaef;
-  --text:#1a1d23;--text2:#6b7280;--text3:#9ca3af;
-  --primary:#2563eb;--primary-light:#eff6ff;
-  --success:#059669;--success-light:#ecfdf5;
-  --warning:#d97706;--warning-light:#fffbeb;
-  --danger:#dc2626;--danger-light:#fef2f2;
-  --info:#7c3aed;--info-light:#f5f3ff;
-  --shadow-sm:0 1px 2px rgba(0,0,0,.05);
-  --shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.06);
-  --shadow-md:0 4px 6px rgba(0,0,0,.06),0 2px 4px rgba(0,0,0,.04);
-  --shadow-lg:0 10px 25px rgba(0,0,0,.08);
+  --bg:#0f1623;--bg2:#1a2332;--bg3:#243044;--bg4:#2d3a4e;
+  --text:#e4e8f1;--text2:#8899aa;--text3:#5a6a7a;
+  --teal:#00d4aa;--orange:#ff8c42;--red:#ff4757;
+  --green:#2ed573;--blue:#3498db;--purple:#9b59b6;--yellow:#f1c40f;
+  --font:'IBM Plex Sans','Noto Sans SC',sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+  --radius:8px;--shadow:0 4px 24px rgba(0,0,0,.35);
 }
-[data-theme="dark"]{
-  --bg:#0f1419;--surface:#1a1f2b;--border:#2a3241;
-  --text:#e6edf3;--text2:#8b949e;--text3:#484f58;
-  --primary:#58a6ff;--primary-light:#0d1117;
-  --success:#3fb950;--success-light:#0d1117;
-  --warning:#d2991d;--warning-light:#0d1117;
-  --danger:#f85149;--danger-light:#0d1117;
-  --info:#a371f7;--info-light:#0d1117;
-  --shadow-sm:0 1px 2px rgba(0,0,0,.2);
-  --shadow:0 1px 3px rgba(0,0,0,.3);
-  --shadow-md:0 4px 6px rgba(0,0,0,.3);
-  --shadow-lg:0 10px 25px rgba(0,0,0,.4);
-}
-html{font-size:15px;scroll-behavior:smooth}
-body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
-a{color:var(--primary);text-decoration:none}
+html{font-size:14px;scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6}
+#app{max-width:1440px;margin:0 auto;padding:0 20px 40px}
 
-/* === LAYOUT === */
-.app{max-width:1400px;margin:0 auto;padding:0 24px 60px}
+/* HEADER */
+.header{padding:20px 0;border-bottom:1px solid var(--bg3)}
+.header-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{font-size:1.6rem;font-weight:700;color:var(--teal);letter-spacing:-.5px}
+.logo-sub{font-size:.85rem;font-weight:400;color:var(--text2);margin-left:8px}
+.header-date{font-family:var(--mono);font-size:.85rem;color:var(--text2)}
 
-/* === HEADER === */
-.header{display:flex;align-items:center;justify-content:space-between;padding:20px 0;gap:16px;flex-wrap:wrap}
-.header-left{display:flex;align-items:center;gap:12px}
-.logo-icon{width:40px;height:40px;background:linear-gradient(135deg,#2563eb,#7c3aed);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:1.2rem}
-.logo-text h1{font-size:1.25rem;font-weight:700;line-height:1.2}
-.logo-text span{font-size:.75rem;color:var(--text2);font-weight:400}
-.header-right{display:flex;align-items:center;gap:10px}
-.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:var(--radius-sm);font-family:var(--font);font-size:.85rem;font-weight:500;cursor:pointer;border:1px solid transparent;transition:all var(--transition);white-space:nowrap}
-.btn-primary{background:var(--primary);color:#fff}
-.btn-primary:hover{filter:brightness(1.15);transform:translateY(-1px)}
-.btn-outline{background:var(--surface);color:var(--text);border-color:var(--border)}
-.btn-outline:hover{border-color:var(--primary);color:var(--primary)}
-.btn-ghost{background:transparent;color:var(--text2);border-color:transparent}
-.btn-ghost:hover{color:var(--text);background:var(--border)}
-.btn-sm{padding:5px 10px;font-size:.8rem}
-.btn-danger{background:var(--danger);color:#fff}
-.btn-danger:hover{filter:brightness(1.15)}
-.btn-icon{width:36px;height:36px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--radius-sm)}
+/* STATS BAR */
+.stats-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;padding:20px 0}
+.stat-card{background:var(--bg2);border:1px solid var(--bg3);border-radius:var(--radius);padding:14px 16px;text-align:center;transition:transform .2s}
+.stat-card:hover{transform:translateY(-2px)}
+.stat-card .stat-num{font-size:1.8rem;font-weight:700;font-family:var(--mono);line-height:1.2}
+.stat-card .stat-label{font-size:.75rem;color:var(--text2);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* === STATS === */
-.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:24px}
-.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow-sm);transition:box-shadow var(--transition)}
-.stat-card:hover{box-shadow:var(--shadow-md)}
-.stat-card .stat-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:12px}
-.stat-icon.blue{background:var(--primary-light);color:var(--primary)}
-.stat-icon.green{background:var(--success-light);color:var(--success)}
-.stat-icon.orange{background:var(--warning-light);color:var(--warning)}
-.stat-icon.purple{background:var(--info-light);color:var(--info)}
-.stat-icon.red{background:var(--danger-light);color:var(--danger)}
-.stat-value{font-size:2rem;font-weight:700;font-family:var(--mono);line-height:1}
-.stat-label{font-size:.8rem;color:var(--text2);margin-top:4px}
-.stat-change{font-size:.75rem;margin-top:2px}
+/* TABS */
+.tabs{display:flex;gap:4px;padding:16px 0 0;border-bottom:1px solid var(--bg3);flex-wrap:wrap}
+.tab{background:none;border:none;color:var(--text2);font-family:var(--font);font-size:.9rem;padding:10px 20px;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--teal);border-bottom-color:var(--teal);font-weight:600}
 
-/* === NAV TABS === */
-.nav-tabs{display:flex;gap:2px;margin-bottom:20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:4px;box-shadow:var(--shadow-sm)}
-.nav-tab{flex:1;padding:10px 16px;border:none;background:none;color:var(--text2);font-family:var(--font);font-size:.85rem;font-weight:500;cursor:pointer;border-radius:var(--radius-sm);transition:all var(--transition);display:flex;align-items:center;justify-content:center;gap:6px}
-.nav-tab:hover{color:var(--text)}
-.nav-tab.active{background:var(--primary);color:#fff;box-shadow:var(--shadow-sm)}
-.nav-tab .badge-count{background:rgba(255,255,255,.25);color:#fff;padding:1px 7px;border-radius:10px;font-size:.7rem;font-weight:600}
-.nav-tab:not(.active) .badge-count{background:var(--border);color:var(--text2)}
+/* TAB CONTENT */
+.tab-content{display:none;padding:20px 0}
+.tab-content.active{display:block}
+.section-title{font-size:1.2rem;color:var(--teal);margin-bottom:16px;font-weight:600}
 
-/* === PANELS === */
-.panel{display:none}
-.panel.active{display:block}
+/* FILTER BAR */
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.filter-input,.filter-select{background:var(--bg2);border:1px solid var(--bg3);color:var(--text);font-family:var(--font);font-size:.85rem;padding:9px 14px;border-radius:var(--radius);outline:none;transition:border-color .2s}
+.filter-input{flex:1;min-width:200px}
+.filter-select{min-width:140px}
+.filter-input:focus,.filter-select:focus{border-color:var(--teal)}
 
-/* === TOOLBAR === */
-.toolbar{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;align-items:center}
-.search-box{flex:1;min-width:220px;position:relative}
-.search-box input{width:100%;padding:10px 14px 10px 38px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);font-family:var(--font);font-size:.85rem;outline:none;transition:border var(--transition)}
-.search-box input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
-.search-box .search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:.9rem}
-select{background:var(--surface);border:1px solid var(--border);color:var(--text);font-family:var(--font);font-size:.85rem;padding:10px 14px;border-radius:var(--radius);outline:none;cursor:pointer;transition:border var(--transition)}
-select:focus{border-color:var(--primary)}
+/* TABLE */
+.table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--bg3)}
+.customer-table{width:100%;border-collapse:collapse;font-size:.85rem}
+.customer-table thead{background:var(--bg3)}
+.customer-table th{padding:12px 14px;text-align:left;font-weight:600;color:var(--text2);cursor:pointer;white-space:nowrap;user-select:none;position:relative}
+.customer-table th[data-sort]:hover{color:var(--teal)}
+.customer-table th .sort-arrow{margin-left:4px;font-size:.7rem}
+.customer-table td{padding:10px 14px;border-top:1px solid var(--bg3);vertical-align:top}
+.customer-table tbody tr{background:var(--bg2);cursor:pointer;transition:background .15s}
+.customer-table tbody tr:hover{background:var(--bg4)}
+.customer-table td.cell-products,.customer-table td.cell-followup{max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* === TABLE === */
-.table-container{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm)}
-.customer-table{width:100%;border-collapse:collapse}
-.customer-table thead{background:var(--bg);border-bottom:2px solid var(--border)}
-.customer-table th{padding:12px 14px;text-align:left;font-weight:600;font-size:.78rem;color:var(--text2);text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;cursor:pointer;user-select:none}
-.customer-table th:hover{color:var(--primary)}
-.customer-table th .sort-arrow{margin-left:3px;font-size:.65rem}
-.customer-table td{padding:11px 14px;border-bottom:1px solid var(--border);font-size:.85rem;vertical-align:middle}
-.customer-table tbody tr{transition:background var(--transition)}
-.customer-table tbody tr:hover{background:var(--primary-light)}
-.customer-table .cell-name{font-weight:600;color:var(--primary);cursor:pointer}
-.customer-table .cell-name:hover{text-decoration:underline}
-.customer-table .cell-status{white-space:nowrap}
-.customer-table .cell-actions{white-space:nowrap;text-align:right}
-
-/* === BADGES === */
+/* STATUS BADGE */
 .badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.75rem;font-weight:600;white-space:nowrap}
-.badge-lead{background:var(--info-light);color:var(--info)}
-.badge-contact{background:var(--primary-light);color:var(--primary)}
-.badge-quote{background:var(--warning-light);color:var(--warning)}
-.badge-negotiate{background:rgba(249,115,22,.1);color:#f97316}
-.badge-won{background:var(--success-light);color:var(--success)}
-.badge-lost{background:var(--danger-light);color:var(--danger)}
+.badge-已成交{background:rgba(46,213,115,.15);color:var(--green)}
+.badge-重点跟进{background:rgba(0,212,170,.15);color:var(--teal)}
+.badge-跟进中{background:rgba(52,152,219,.15);color:var(--blue)}
+.badge-潜在{background:rgba(155,89,182,.15);color:var(--purple)}
+.badge-广交会{background:rgba(255,140,66,.15);color:var(--orange)}
+.badge-失联{background:rgba(255,71,87,.15);color:var(--red)}
+.badge-埃塞项目{background:rgba(241,196,15,.15);color:var(--yellow)}
 
-/* === KANBAN === */
-.kanban{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;align-items:start}
-.kanban-col{background:var(--bg);border-radius:var(--radius);padding:12px}
-.kanban-col-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding:0 4px}
-.kanban-col-header h3{font-size:.85rem;font-weight:600}
-.kanban-col-count{font-size:.75rem;color:var(--text2);background:var(--surface);padding:2px 8px;border-radius:10px}
-.kanban-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:8px;cursor:pointer;transition:all var(--transition);box-shadow:var(--shadow-sm)}
-.kanban-card:hover{box-shadow:var(--shadow-md);border-color:var(--primary);transform:translateY(-1px)}
-.kanban-card .card-company{font-weight:600;font-size:.9rem;margin-bottom:2px}
-.kanban-card .card-name{font-size:.8rem;color:var(--text2)}
-.kanban-card .card-meta{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:.75rem;color:var(--text3)}
-.kanban-card .card-country{display:flex;align-items:center;gap:2px}
-.kanban-empty{text-align:center;padding:24px 12px;color:var(--text3);font-size:.82rem}
+/* CHART */
+.chart-container{max-width:900px}
+.chart-row{display:flex;align-items:center;margin-bottom:8px;gap:10px}
+.chart-label{width:110px;text-align:right;font-size:.8rem;color:var(--text2);flex-shrink:0}
+.chart-bar-wrap{flex:1;background:var(--bg3);border-radius:4px;height:26px;overflow:hidden;position:relative}
+.chart-bar{height:100%;background:linear-gradient(90deg,var(--teal),#00b894);border-radius:4px;transition:width .6s ease;display:flex;align-items:center;justify-content:flex-end;padding-right:8px}
+.chart-bar span{font-family:var(--mono);font-size:.75rem;font-weight:600;color:var(--bg)}
 
-/* === DETAIL PANEL === */
-.detail-panel{position:fixed;top:0;right:0;width:480px;max-width:90vw;height:100vh;background:var(--surface);border-left:1px solid var(--border);box-shadow:var(--shadow-lg);z-index:100;overflow-y:auto;transform:translateX(100%);transition:transform .3s cubic-bezier(0.4,0,0.2,1)}
-.detail-panel.open{transform:translateX(0)}
-.detail-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:99;opacity:0;pointer-events:none;transition:opacity .3s}
-.detail-overlay.open{opacity:1;pointer-events:auto}
-.detail-header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--surface);z-index:2}
-.detail-body{padding:24px}
-.detail-field{margin-bottom:18px}
-.detail-label{font-size:.75rem;color:var(--text2);text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px;font-weight:600}
-.detail-value{font-size:.9rem;color:var(--text);word-break:break-word}
-.detail-actions{display:flex;gap:8px;margin-top:24px;padding-top:20px;border-top:1px solid var(--border)}
+/* PRICE TABLES */
+.price-brand{margin-bottom:24px}
+.price-brand h3{font-size:1rem;color:var(--orange);margin-bottom:10px;font-weight:600}
+.price-table{width:100%;border-collapse:collapse;font-size:.82rem;margin-bottom:8px}
+.price-table th{background:var(--bg3);padding:8px 12px;text-align:left;color:var(--text2);font-weight:600}
+.price-table td{padding:8px 12px;border-top:1px solid var(--bg3);background:var(--bg2);font-family:var(--mono)}
 
-/* === MODAL === */
-.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
-.modal-overlay.open{opacity:1;pointer-events:auto}
-.modal{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);width:560px;max-width:90vw;max-height:85vh;overflow-y:auto}
-.modal-header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
-.modal-header h2{font-size:1.1rem;font-weight:700}
-.modal-body{padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.modal-body .full-width{grid-column:1/-1}
-.form-group{display:flex;flex-direction:column;gap:4px}
-.form-group label{font-size:.78rem;font-weight:600;color:var(--text2)}
-.form-group input,.form-group select,.form-group textarea{background:var(--bg);border:1px solid var(--border);color:var(--text);font-family:var(--font);font-size:.85rem;padding:10px 12px;border-radius:var(--radius-sm);outline:none;transition:border var(--transition)}
-.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
-.form-group textarea{resize:vertical;min-height:80px;font-size:.82rem}
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;justify-content:center;align-items:flex-start;padding:40px 20px;overflow-y:auto}
+.modal-overlay.open{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--bg3);border-radius:12px;max-width:780px;width:100%;padding:28px 32px;position:relative;box-shadow:var(--shadow);animation:slideUp .25s ease}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.modal-close{position:absolute;top:14px;right:18px;background:none;border:none;color:var(--text2);font-size:1.6rem;cursor:pointer;line-height:1}
+.modal-close:hover{color:var(--red)}
+.modal h2{font-size:1.3rem;color:var(--teal);margin-bottom:4px}
+.modal .modal-subtitle{color:var(--text2);font-size:.85rem;margin-bottom:18px}
+.modal .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin-bottom:20px}
+.modal .info-item{font-size:.85rem}
+.modal .info-item .info-label{color:var(--text3);font-size:.75rem;margin-bottom:2px}
+.modal .info-item .info-value{color:var(--text);word-break:break-all}
+.modal .followup-section h3{font-size:1rem;color:var(--orange);margin-bottom:10px}
+.modal .followup-entry{padding:8px 0;border-bottom:1px solid var(--bg3);font-size:.85rem;line-height:1.7}
+.modal .followup-entry:last-child{border-bottom:none}
+.modal .followup-date{color:var(--teal);font-family:var(--mono);font-weight:600}
 
-/* === PIPELINE CHART === */
-.pipeline-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}
-.pipeline-stage{width:100px;font-size:.78rem;font-weight:600;color:var(--text2);flex-shrink:0}
-.pipeline-bar-wrap{flex:1;height:28px;background:var(--bg);border-radius:6px;overflow:hidden}
-.pipeline-bar{height:100%;border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;font-size:.75rem;font-weight:600;color:#fff;transition:width .6s ease}
-.pipeline-count{font-family:var(--mono);font-size:.85rem;font-weight:600;width:60px;text-align:right;flex-shrink:0}
-
-/* === CHART (region distribution) === */
-.region-chart{display:flex;flex-direction:column;gap:6px;margin-top:12px}
-.region-row{display:flex;align-items:center;gap:10px}
-.region-label{width:80px;text-align:right;font-size:.8rem;color:var(--text2);flex-shrink:0}
-.region-bar-wrap{flex:1;background:var(--bg);border-radius:4px;height:22px;overflow:hidden}
-.region-bar{height:100%;background:linear-gradient(90deg,var(--primary),var(--info));border-radius:4px;transition:width .6s ease;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-size:.7rem;color:#fff;font-weight:600}
-
-/* === EMPTY STATE === */
-.empty-state{text-align:center;padding:60px 20px;color:var(--text3)}
-.empty-state .empty-icon{font-size:3rem;margin-bottom:12px}
-.empty-state h3{font-size:1.1rem;color:var(--text2);margin-bottom:4px}
-.empty-state p{font-size:.85rem;margin-bottom:16px}
-
-/* === RESPONSIVE === */
+/* RESPONSIVE */
 @media(max-width:768px){
-  .app{padding:0 12px 40px}
-  .header{flex-direction:column;align-items:flex-start}
-  .header-right{width:100%;justify-content:flex-end}
-  .stats-grid{grid-template-columns:repeat(2,1fr)}
-  .nav-tab{font-size:.78rem;padding:8px 10px}
-  .kanban{grid-template-columns:1fr;overflow-x:auto}
-  .detail-panel{width:100vw}
-  .modal-body{grid-template-columns:1fr}
+  #app{padding:0 12px 30px}
+  .stats-bar{grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px}
+  .stat-card{padding:10px 8px}
+  .stat-card .stat-num{font-size:1.3rem}
+  .filter-bar{flex-direction:column}
+  .filter-input,.filter-select{min-width:100%;width:100%}
+  .modal{padding:20px 16px}
+  .modal .info-grid{grid-template-columns:1fr}
+  .chart-label{width:80px;font-size:.72rem}
+  .tabs{gap:0}
+  .tab{padding:8px 12px;font-size:.8rem}
 }
-@media(max-width:480px){
-  .stats-grid{grid-template-columns:1fr}
-  .toolbar{flex-direction:column}
-  .search-box{min-width:100%}
-}
-
-/* === ANIMATIONS === */
-@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.fade-in{animation:fadeIn .3s ease forwards}
-
-/* === TOAST === */
-.toast-container{position:fixed;bottom:24px;right:24px;z-index:300;display:flex;flex-direction:column;gap:8px}
-.toast{background:var(--surface);border:1px solid var(--border);padding:12px 20px;border-radius:var(--radius);box-shadow:var(--shadow-lg);font-size:.85rem;animation:fadeIn .3s ease;max-width:360px}
-.toast-success{border-left:4px solid var(--success)}
-.toast-error{border-left:4px solid var(--danger)}
-
-/* === FOLLOWUP TIMELINE === */
-.timeline{padding-left:20px;border-left:2px solid var(--border)}
-.timeline-item{position:relative;padding-bottom:20px}
-.timeline-item::before{content:'';position:absolute;left:-26px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--primary);border:2px solid var(--surface)}
-.timeline-date{font-size:.75rem;color:var(--text2);font-family:var(--mono)}
-.timeline-content{font-size:.85rem;margin-top:2px;line-height:1.5}
+/* === CSS_END === */
 </style>
 </head>
 <body>
-
-<div class="app">
-  <!-- HEADER -->
+<div id="app">
   <header class="header">
-    <div class="header-left">
-      <div class="logo-icon">ST</div>
-      <div class="logo-text">
-        <h1>Solarthon CRM</h1>
-        <span>外贸客户关系管理 · Foreign Trade CRM</span>
-      </div>
-    </div>
-    <div class="header-right">
-      <button class="btn btn-ghost btn-icon" onclick="toggleTheme()" title="切换主题">🌓</button>
-      <button class="btn btn-outline" onclick="exportCSV()">📥 导出 CSV</button>
-      <label class="btn btn-outline" style="cursor:pointer">📤 导入 CSV<input type="file" accept=".csv" onchange="importCSV(this)" style="display:none"></label>
-      <button class="btn btn-primary" onclick="openAddModal()">＋ 新增客户</button>
+    <div class="header-inner">
+      <h1 class="logo">Trade Tracker <span class="logo-sub">Customer CRM</span></h1>
+      <div class="header-date" id="headerDate"></div>
     </div>
   </header>
-
-  <!-- STATS -->
-  <div class="stats-grid" id="statsGrid"></div>
-
-  <!-- NAV TABS -->
-  <div class="nav-tabs">
-    <button class="nav-tab active" data-tab="table">📋 客户列表 <span class="badge-count" id="countTable">0</span></button>
-    <button class="nav-tab" data-tab="kanban">🎯 销售看板 <span class="badge-count" id="countKanban">0</span></button>
-    <button class="nav-tab" data-tab="pipeline">📊 管道分析</button>
-    <button class="nav-tab" data-tab="followups">📅 跟进日程</button>
-  </div>
-
-  <!-- PANEL: Table -->
-  <div class="panel active" id="panel-table">
-    <div class="toolbar">
-      <div class="search-box">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="searchInput" placeholder="搜索客户名、公司、国家、邮箱..." oninput="renderTable()">
-      </div>
-      <select id="filterStatus" onchange="renderTable()">
-        <option value="all">全部状态</option>
-        <option value="潜在">🟣 潜在</option>
-        <option value="初步接触">🔵 初步接触</option>
-        <option value="报价中">🟡 报价中</option>
-        <option value="谈判中">🟠 谈判中</option>
-        <option value="已成交">🟢 已成交</option>
-        <option value="已丢单">🔴 已丢单</option>
-      </select>
-      <select id="filterCountry" onchange="renderTable()">
-        <option value="all">全部国家</option>
-      </select>
+  <section class="stats-bar" id="statsBar"></section>
+  <nav class="tabs">
+    <button class="tab active" data-tab="customers">Customers</button>
+    <button class="tab" data-tab="chart">Country Distribution</button>
+    <button class="tab" data-tab="prices">Price Comparison</button>
+  </nav>
+  <section class="tab-content active" id="tab-customers">
+    <div class="filter-bar">
+      <input type="text" id="searchInput" class="filter-input" placeholder="Search name / company / country...">
+      <select id="filterStatus" class="filter-select"><option value="">All Status</option></select>
+      <select id="filterSource" class="filter-select"><option value="">All Source</option></select>
+      <select id="filterCountry" class="filter-select"><option value="">All Country</option></select>
     </div>
-    <div class="table-container">
-      <table class="customer-table">
+    <div class="table-wrap">
+      <table class="customer-table" id="customerTable">
         <thead>
           <tr>
-            <th data-sort="name" onclick="sortTable('name')">客户名称 <span class="sort-arrow"></span></th>
-            <th data-sort="company" onclick="sortTable('company')">公司</th>
-            <th data-sort="country" onclick="sortTable('country')">国家</th>
-            <th data-sort="status" onclick="sortTable('status')">阶段</th>
-            <th data-sort="source" onclick="sortTable('source')">来源</th>
-            <th data-sort="updated" onclick="sortTable('updated')">最近跟进</th>
-            <th style="width:80px"></th>
+            <th data-sort="status">Status</th>
+            <th data-sort="name">Name</th>
+            <th data-sort="company">Company</th>
+            <th data-sort="country">Country</th>
+            <th data-sort="source">Source</th>
+            <th>Products</th>
+            <th>Last Follow-up</th>
           </tr>
         </thead>
         <tbody id="tableBody"></tbody>
       </table>
-      <div class="empty-state" id="emptyTable" style="display:none">
-        <div class="empty-icon">📭</div>
-        <h3>没有匹配的客户</h3>
-        <p>调整筛选条件或添加新客户</p>
-      </div>
     </div>
-  </div>
-
-  <!-- PANEL: Kanban -->
-  <div class="panel" id="panel-kanban">
-    <div class="kanban" id="kanbanBoard"></div>
-  </div>
-
-  <!-- PANEL: Pipeline -->
-  <div class="panel" id="panel-pipeline">
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm)">
-      <h3 style="margin-bottom:20px;font-size:1rem">📊 销售管道</h3>
-      <div id="pipelineChart"></div>
-    </div>
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-top:16px;box-shadow:var(--shadow-sm)">
-      <h3 style="margin-bottom:16px;font-size:1rem">🌍 客户地区分布</h3>
-      <div class="region-chart" id="regionChart"></div>
-    </div>
-  </div>
-
-  <!-- PANEL: Follow-ups -->
-  <div class="panel" id="panel-followups">
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm)">
-      <h3 style="margin-bottom:16px;font-size:1rem">📅 近期跟进记录</h3>
-      <div class="timeline" id="followupTimeline"></div>
+  </section>
+  <section class="tab-content" id="tab-chart">
+    <h2 class="section-title">Country Distribution</h2>
+    <div class="chart-container" id="countryChart"></div>
+  </section>
+  <section class="tab-content" id="tab-prices">
+    <h2 class="section-title">Price Comparison (USD)</h2>
+    <div id="priceContent"></div>
+  </section>
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="detailModal">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <div id="modalContent"></div>
     </div>
   </div>
 </div>
-
-<!-- DETAIL PANEL -->
-<div class="detail-overlay" id="detailOverlay" onclick="closeDetail()"></div>
-<div class="detail-panel" id="detailPanel"></div>
-
-<!-- ADD/EDIT MODAL -->
-<div class="modal-overlay" id="modalOverlay">
-  <div class="modal">
-    <div class="modal-header">
-      <h2 id="modalTitle">新增客户</h2>
-      <button class="btn btn-ghost btn-icon" onclick="closeModal()">✕</button>
-    </div>
-    <div class="modal-body" id="modalBody"></div>
-  </div>
-</div>
-
-<!-- TOAST -->
-<div class="toast-container" id="toastContainer"></div>
-
 <script>
-// ============== DATA LAYER ==============
-
-const STAGES = ['潜在','初步接触','报价中','谈判中','已成交','已丢单'];
-const STAGE_COLORS = { '潜在':'badge-lead', '初步接触':'badge-contact', '报价中':'badge-quote', '谈判中':'badge-negotiate', '已成交':'badge-won', '已丢单':'badge-lost' };
-const STAGE_ICONS = { '潜在':'🟣', '初步接触':'🔵', '报价中':'🟡', '谈判中':'🟠', '已成交':'🟢', '已丢单':'🔴' };
-
-let customers = JSON.parse(localStorage.getItem('solarthon_crm')) || [];
-let sortField = 'updated';
-let sortDir = 'desc';
-let editingId = null;
-
-// Seed data if empty
-if (customers.length === 0) {
-  const seed = [
-    {id:1,name:"Hailay",company:"Natnetic",country:"埃塞俄比亚",email:"hailay.maru@natnetic.com",phone:"251-966-13-1415",source:"谷歌",status:"报价中",products:"太阳能系统",followup:[{date:"2026-04-15",note:"经常在迪拜进口，想试下和中国供应商合作"},{date:"2026-08-15",note:"需要两个小项目报价"}],updated:"2026-08-15"},
-    {id:2,name:"Nathanael Bonono",company:"OPTIMUM Energy",country:"喀麦隆",email:"nathanaelbonono306@gmail.com",phone:"237-650741260",source:"谷歌",status:"谈判中",products:"胶体电池, 锂电池, 太阳能板",followup:[{date:"2026-02-20",note:"客户需要胶体电池和锂电池，广州有货代"},{date:"2026-02-21",note:"准备购买10pcs-1kw黑熊系统和50pcs-12v100ah胶体电池"},{date:"2026-03-10",note:"电话联系上了，客户想直接从中国进口"},{date:"2026-05-08",note:"价格一直没达到客户预期"}],updated:"2026-05-08"},
-    {id:3,name:"Abdurehim",company:"MURABAHA Trading",country:"埃塞俄比亚",email:"Abdurehim2018@gmail.com",phone:"251-92-1147196",source:"谷歌",status:"初步接触",products:"逆变器, 发电机, 太阳能混合逆变器",followup:[{date:"2026-02-20",note:"3周前从迪拜进口了17万美金逆变器，询价多款产品"},{date:"2026-03-11",note:"客户觉得价格高，未回复"}],updated:"2026-03-11"},
-    {id:4,name:"Kyewalyanga Adam",company:"DIPRO International",country:"乌干达",email:"info@dipro-international.com",phone:"256-787-239051",source:"谷歌",status:"初步接触",products:"太阳能电站",followup:[{date:"2026-06-01",note:"在跟Must power合作，询价2个10MW电站，塞拉利昂"}],updated:"2026-06-01"},
-    {id:5,name:"Aung",company:"CHAINT WORLD WIDE",country:"缅甸",email:"sitaung9@gmail.com",phone:"95-9-769-339123",source:"公海",status:"潜在",products:"新能源产品",followup:[{date:"2026-05-02",note:"视频会议，客户想让我们去缅甸办厂"}],updated:"2026-05-02"},
-    {id:6,name:"Solarthon Demo Client",company:"Green Energy Ltd",country:"尼日利亚",email:"demo@greenenergy.ng",phone:"234-800-123-4567",source:"展会",status:"已成交",products:"太阳能板, 逆变器, 电池",followup:[{date:"2026-07-01",note:"第一批货已发出，客户反馈良好"},{date:"2026-08-01",note:"追加订单200套"}],updated:"2026-08-01"},
-    {id:7,name:"Test Prospect",company:"Future Power Inc",country:"肯尼亚",email:"info@futurepower.co.ke",phone:"254-700-111222",source:"LinkedIn",status:"已丢单",products:"风力发电系统",followup:[{date:"2026-04-10",note:"客户选择了当地供应商"}],updated:"2026-04-10"}
-  ];
-  customers = seed;
-  saveData();
-}
-
-function saveData(){
-  localStorage.setItem('solarthon_crm', JSON.stringify(customers));
-}
-
-function getNextId(){
-  return customers.length > 0 ? Math.max(...customers.map(c=>c.id)) + 1 : 1;
-}
-
-// ============== THEME ==============
-
-function toggleTheme(){
-  const html = document.documentElement;
-  const theme = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-  html.setAttribute('data-theme', theme);
-  localStorage.setItem('solarthon_theme', theme);
-}
+const CUSTOMERS = [{"id": 1, "source": "谷歌", "country": "埃塞", "name": "Hailay", "title": "", "company": "", "company_type": "", "email": "hailay.maru@natnetic.com", "phone": "251-966-13-1415", "website": "https://natnetic.com", "products": "", "follow_up": "4.15：经常在迪拜进口，想试下和中国供应商合作，项目跟进。\n8.15：需要两个小项目报价，后面数量更多。", "sheet": "埃塞项目", "status": "埃塞项目"}, {"id": 2, "source": "谷歌", "country": "喀麦隆", "name": "nathanael BONONO", "title": "", "company": "OPTIMUM energy", "company_type": "经销商", "email": "nathanaelbonono306@gmail.com", "phone": "237( 650741260)", "website": "", "products": "", "follow_up": "2.20：客户需要胶体电池和锂电池，广州有货代。\n2.21：使用过alltop品牌，准备购买10pcs-1kw黑熊系统和50pcs-12v100ah胶体电池。还有100pcs太阳能板。已报价。\n3.7：失联状态。\n3.10：电话联系上了，客户说想要经销商价格。为了更好地谈价格，他想直接从中国进口，在建议他下一个20尺柜。\n5.8：价格一直没达到客户预期。", "sheet": "营销", "status": "跟进中"}, {"id": 3, "source": "谷歌", "country": "埃塞", "name": "Abdurehim", "title": "Operation Manager", "company": "MURABAHA Trading plc", "company_type": "", "email": "Abdurehim2018@gmail.com", "phone": "251 92 1147196", "website": "", "products": "", "follow_up": "2.20：3周前从迪拜ABZ公司进口了17万美金的逆变器，询价Silent inverter gasoline generator 1kw、2kw、3kw、4kw、5kw、10kw 和2000w、3000w、6500w、10800w solar hybrid inverter。已报价。\n3.11：客户觉得价格高。未回复。", "sheet": "营销", "status": "跟进中"}, {"id": 4, "source": "谷歌", "country": "乌干达", "name": "KYEWALYANGA ADAM", "title": "CEO", "company": "DIPRO INTERNATIONAL", "company_type": "ENGINEERING COMPANY LTD", "email": "info@dipro-international.com", "phone": "256 787 239 051", "website": "", "products": "", "follow_up": "在跟Must power和Cworthy Energy合作，询价2个10MW电站，塞拉利昂。", "sheet": "营销", "status": "跟进中"}, {"id": 5, "source": "公海", "country": "缅甸", "name": "Aung", "title": "", "company": "CHAINT WORLD WIDE", "company_type": "COMPANY LIMITED", "email": "sitaung9@gmail.com", "phone": "95 9 769 339123", "website": "", "products": "", "follow_up": "缅甸地震期间有跟客户接触，5月2号跟客户视频会议，他说以前进口过是做面罩之类的产品现在先加入新能源行业，但考虑到现在运费贵、时间又长而且那里也有中国的企业，客户就想让我们去缅甸办厂。我直接跟客户说先尝试我们的产品才能进一步合作，他说第一笔订单的预算可以是2w美金的样品单，但他又说要对比其他公司的产品，也说会把资料给我作为参考。7.2：客户还是想让我去办厂。", "sheet": "营销", "status": "跟进中"}, {"id": 6, "source": "谷歌", "country": "菲律宾", "name": "Michael", "title": "TECHNICAL MANAGER", "company": "Kjeld Enterprise Inc.", "company_type": "服务安装商", "email": "info@kjeldenterprise.com", "phone": "63 908 241 2710", "website": "", "products": "", "follow_up": "4.27：已邀约5月19-20日菲律宾展会。\n5.23：已参加暂时没有需求。\n7.2：已给客户打电话，说比较忙，可能是没啥需求。", "sheet": "营销", "status": "跟进中"}, {"id": 7, "source": "谷歌", "country": "伊朗", "name": "Behzad safavi", "title": "CEO", "company": "", "company_type": "", "email": "behzadsafavi5@gmail.com", "phone": "989052875151", "website": "", "products": "", "follow_up": "太阳能板、锂电\n2.20：客户有从中国进口其他产品，现在打算进口新能源产品来做发电厂10 MW-Kerman Smart Power Plant，主要在问折叠太阳能板。", "sheet": "营销", "status": "跟进中"}, {"id": 8, "source": "谷歌", "country": "斯里兰卡", "name": "Thushara", "title": "CEO", "company": "TERRA ENERGY", "company_type": "", "email": "th-md@terra-nrg.com\nCeylona@live.com", "phone": "94-777-777-809", "website": "", "products": "", "follow_up": "3.11: 客户需要Solar Epc , mini hydro power, street light, smart building lighting,airport lights.但没有说具体的产品，已邀约下周来中国。\n5.23：失联。", "sheet": "营销", "status": "跟进中"}, {"id": 9, "source": "阿里", "country": "香港", "name": "Cathy", "title": "", "company": "KEY RISE INTERNATIONAL LTD", "company_type": "", "email": "cathyyung@126.com", "phone": "(86)13544001088", "website": "", "products": "", "follow_up": "", "sheet": "营销", "status": "跟进中"}, {"id": 10, "source": "阿里", "country": "留尼汪", "name": "jean", "title": "", "company": "", "company_type": "", "email": "direction@vicam.re", "phone": "262 692 77 14 14", "website": "", "products": "", "follow_up": "3.21：想要20千瓦+30度电的系统。\n3.22：已报价柜系列方案给客户，但没有反馈。5.23：失联", "sheet": "营销", "status": "跟进中"}, {"id": 11, "source": "谷歌", "country": "莫桑比克", "name": "Luis", "title": "", "company": "Photon Blue Energy", "company_type": "", "email": "erhotsio@gmail.com", "phone": "263 77 6942111\n263779274260", "website": "", "products": "", "follow_up": "3.11：客户说1,3kva的逆变器在当地更热销，我把逆变器的资料发给了他，并告诉他还在研发中。\n3.13：在津巴布韦也有市场，对我们的品牌感兴趣，需要新鲜的产品展示给客户，目前在给客户介绍我们的热销产品，引导他下样品订单。\n5.23：暂时没有好消息。\n7.2：客户持续比价，说会找我们下单，但时间未知。", "sheet": "潜在跟进", "status": "潜在"}, {"id": 12, "source": "谷歌", "country": "南非", "name": "Marcelino", "title": "", "company": "Lighthouse Africa", "company_type": "", "email": "lighthouse.afrik@gmail.com", "phone": "27 65 537 5492", "website": "", "products": "", "follow_up": "3.27：他在斯威士兰和莫桑比克都有办公室，已邀约客户参加南非展。\n4.2：客户已参加，跟进中，看客户有没有需求。\n6.20：报价了一套系统项目，150kw/500kwh。\n7.2：客户已经提交报价等待审核，\n也让我报一下CIF运费。\n7.9：还在等反馈。", "sheet": "潜在跟进", "status": "潜在"}, {"id": 13, "source": "谷歌", "country": "肯尼亚", "name": "Martin", "title": "", "company": "Pima Maji System", "company_type": "服务安装商", "email": "kmartinmburu@gmail.com", "phone": "254 727 531915", "website": "", "products": "4.2kw/5kwh系统\n8400rmb", "follow_up": "客户之前处理肯尼亚的智能预付费水表，想进入新能源行业，有想做分销的打算。客户想先买套样品自己用，他在佛山有货代，已报价，说这个月会付款。7.2：客户失联，已发邮件。", "sheet": "潜在跟进", "status": "潜在"}, {"id": 14, "source": "谷歌", "country": "苏丹", "name": "lrra John Sabazio", "title": "CEO and Founder", "company": "SOLVA LTD", "company_type": "", "email": "irrajohn29@gmail.com", "phone": "211920700900", "website": "", "products": "", "follow_up": "可以进口20个12v200ah的铁款铅改锂电池（205.35美金），但他的目标价是180美金一个。5.29：客户还是要去乌干达先拿货。7.2：客户比较感兴趣我们的产品，但买不了一个柜。", "sheet": "潜在跟进", "status": "潜在"}, {"id": 15, "source": "谷歌", "country": "马里", "name": "Malienne Diawara Lassana", "title": "Technical Engineer", "company": "Kingui Solar Sarl", "company_type": "", "email": "diawaralassanal19@yahoo.fr", "phone": "223 7545 0036", "website": "", "products": "", "follow_up": "泰琪丰邀请他去看厂，我顺便邀约。7.2：客户说也想来看我们的工厂，但需要有人会讲法语，因为他只会讲法语，觉得如果翻译很麻烦。", "sheet": "潜在跟进", "status": "潜在"}, {"id": 16, "source": "谷歌", "country": "肯尼亚", "name": "Shatly Hassan", "title": "", "company": "", "company_type": "", "email": "Shatlybinjadid@gmail.com", "phone": "254 701 311540", "website": "", "products": "", "follow_up": "广州有货代，报价5度电家用系统样品，价格1万多人民币。\n7.2：跟客户也打了电话，说打算付人民币，但是还没付款，继续催一下。", "sheet": "潜在跟进", "status": "潜在"}, {"id": 17, "source": "谷歌", "country": "南非", "name": "Laurentino Cumbane", "title": "", "company": "", "company_type": "", "email": "Ltino84@yahoo.com", "phone": "27 719167881\n27 682282988", "website": "", "products": "", "follow_up": "客户主要做投光灯，跟进中。", "sheet": "潜在跟进", "status": "潜在"}, {"id": 18, "source": "谷歌", "country": "香港", "name": "Jordan Tsang", "title": "", "company": "", "company_type": "", "email": "new-level@hotmail.com", "phone": "Jorday2021", "website": "", "products": "", "follow_up": "香港的客户，以前做进口生意，我发了一些资料，目前在推我们的产品，等反馈。", "sheet": "潜在跟进", "status": "潜在"}, {"id": 19, "source": "谷歌", "country": "津巴布韦", "name": "Michelle", "title": "", "company": "", "company_type": "", "email": "mimicsenzere@gmail.com", "phone": "263 78 597 5345", "website": "", "products": "20pcs 3/5kw离网逆变器\n20pcs 51.2v 100ah电池", "follow_up": "7.25：有货代，对市场、品牌有了解，我们的价格高。", "sheet": "潜在跟进", "status": "潜在"}, {"id": 20, "source": "谷歌", "country": "卢旺达", "name": "Venuste", "title": "", "company": "Glory Multiservice", "company_type": "服务安装商", "email": "***已成交客户信息隐藏***", "phone": "***已成交客户信息隐藏***", "website": "***已成交客户信息隐藏***", "products": "30921.5rmb已下单：工频机，颂系列，铅改锂电池。\n8月第二笔样品单-11000usd", "follow_up": "3.21：安装商，市场在卢旺达和刚果金，之前用的是Raggie牌子的纯正弦波逆变器。主要做金融机构的安装设备，现在准备做大型项目安装。来中国是想找合作伙伴，客户倾向面聊。他的朋友想要一个铅改锂电池样品。\n3.27：已付定金，生产中。持续营销其他产品。\n4.24：交期延误，预计五一后发货。\n5.23：已报价10kw单相和30kw三相逆变器。\n7.2：清关中，等客户收到货物再继续营销。\n7.25：客户自己调试好了机器，在等客户确定采购的数量，这次客户对太阳能路灯也感兴趣了。\n8.15：客户又一次要各种各样的样品，经过各种沟通和磨价格，\n最终定下来几款样品。并且告知客户下次不许再下样品单。\n8.22：客户去了刚果，下周一才回来付款。\n9.3：客户今天安排了定金付款，再继续讨论加单事宜。\n02.24：我们的主要矛盾点是：1.他想要交期快，我们确实有点慢，所以他第三笔订单想跟我们签保障合同或者协议。2.他想要一些产品的功能定制，但是我们工厂肯定觉得他的数量太少。\n11.20：客户一方面抱怨了交期，一方面抱怨一些货运公司不接受带电池的货物，剩3000多尾款未付--想让我们先发货给货代之后货代再补齐尾款（有风险，不符合公司规定已拒绝），他在积极找新的货代，且承诺还会有订单。我也跟客户解释了交期的原因，并继续邀约他来中国访厂--说我们的实力值得他长期合作。\n1.1：客户预计还有2周收到产品，质量好的话打算下第三笔订单--50万人民币预算。", "sheet": "重点客户", "status": "已成交"}, {"id": 21, "source": "谷歌", "country": "卢旺达", "name": "Daniel", "title": "", "company": "WOMAN ENGINEERING COMPANY", "company_type": "服务安装商", "email": "***已成交客户信息隐藏***", "phone": "***已成交客户信息隐藏***", "website": "***已成交客户信息隐藏***", "products": "6499usd已下单-虹系列电池", "follow_up": "客户使用了不同品牌如tbb、vectron、德业的逆变器、硕日和weko的电池，现在12v200ah和24v100ah的电池库存卖完了，想知道东非产品的价格，从坦桑尼亚、肯尼亚或者乌干达拿货。7.2：他认为我们的电池价格贵就没回复了，也推荐了能豆等产品，但不感兴趣。\n9.15：客户对易拉宝产品感兴趣。\n10.15：客户付款了，在肯尼亚分公司拿货了。\n11.20：虹系列出了售后问题，客户也开始想买慧系列样品。\n12.25：客户虽然把我们的电池卖掉了，但还是说对我们的电池不太信任，还在犹豫要不要从中国进口，可能客户会从当地拿货。", "sheet": "重点客户", "status": "已成交"}, {"id": 22, "source": "阿里", "country": "加纳", "name": "Edward", "title": "", "company": "", "company_type": "服务安装商", "email": "***已成交客户信息隐藏***", "phone": "***已成交客户信息隐藏***", "website": "***已成交客户信息隐藏***", "products": "318usd样品单已下单", "follow_up": "客户想先买一部分太阳能灯安装试试，然后再转卖。", "sheet": "重点客户", "status": "已成交"}, {"id": 23, "source": "谷歌", "country": "埃及", "name": "Eng.Omar Osama", "title": "", "company": "", "company_type": "", "email": "GM@AtonEnery.com.eg", "phone": "20 0155 879 6782", "website": "", "products": "8个黑熊样品-预估2000美金", "follow_up": "2.10：给客户报价8个黑熊样品。\n2.21：客户说他客户那边改变了计划。", "sheet": "重点客户", "status": "重点跟进"}, {"id": 24, "source": "谷歌", "country": "刚果布", "name": "Christ OYERI", "title": "", "company": "Elikya smart vision", "company_type": "59 rue Lénine moungali", "email": "josiasdedieu@gmail.com", "phone": "242 069434327", "website": "", "products": "250kw/1075kwh系统\n30pcs-7m灯杆、0310路灯\n奔驰路灯-150pcs\n6150usd-150pcs100w板子和30A低压控制器", "follow_up": "4.24：对我们产品很感兴趣想分销，他的哥哥在中国，说下周要zoom会议。\n5.23：等待客户确认清单和预算。\n7.2：客户打算8月份进行采购产品用于转售，牧场项目也是今年完成。\n7.9：报价了30pcs的7m灯杆还有平板路灯。\n7.10：客户继续咨询路灯。\n7.15：询价逆变器、控制器等产品。\n8.14：已做报价，客户的货代在广州，他说要付人民币。客户说9月底或者10月初也回来中国。\n8.22：客户说货柜的空间不足，更改数量为100pcs-100w板子和30A低压控制器，等待客户付款。\n8.28：客户告诉了我货代的信息，增加了70pcs奔驰路灯，并表示我老是在催他，他会付款的。\n10.13：客户迟迟不付款，原因未知。\n11.05：联系上了，看客户怎么下单。\n12.25：客户迟迟没付款，一直说很忙，可能有其他的原因。", "sheet": "重点客户", "status": "重点跟进"}, {"id": 25, "source": "谷歌", "country": "肯尼亚", "name": "Salim makoma", "title": "", "company": "salmax east Africa trading", "company_type": "批发商", "email": "salimmakoma@gmail.com", "phone": "254 721 904810", "website": "", "products": "", "follow_up": "3.10：Inverters 3kw ,3.5kw,5kw and floodlights. 已报价颂和赛场。\n5.23：客户买了其他供应商的逆变器产品，价格也很便宜，但说也会跟我们合作。\n7.2：已给客户打电话，客户说之前遇到的供应商都需要超高的起订量，我说我们暂时没有限制，让他选择一些产品。\n11.01：报价了100pcs赛场投光灯。\n12.25：客户沉默了，说要跟我们合作，却不下单。", "sheet": "重点客户", "status": "重点跟进"}, {"id": 26, "source": "谷歌", "country": "埃塞", "name": "Selamawit", "title": "Electrical Engineer", "company": "www.nahom.construction.com", "company_type": "", "email": "desaletesfahun@gmail.com", "phone": "251960784380", "website": "", "products": "105514usd-550w solar panels 320pcs\n10kw inverter 100pcs", "follow_up": "7.24：认识客户，她说不需要低价而是要质量好的产品。经常在中国进口，但买的不是逆变器，已发产品目录。已报价，未读未回复。\n8.15：客户也给我们公司发了询盘，客户确认了FOB价格和研发给的参数，等待付款。电话再次确认了我们是工厂而不是贸易公司。\n8.22：客户的需求很大，也比较谨慎，给客户提供了产品的测试报告、产品细节参数还有工厂授权，但现在卡点是在客户对我们有solarthon和alltop两家公司有点不信任。", "sheet": "重点客户", "status": "重点跟进"}, {"id": 27, "source": "公海", "country": "南非", "name": "Timothy Dube", "title": "", "company": "TD Solar Company", "company_type": "", "email": "t_dube@yahoo.com", "phone": "27 82 2127370", "website": "", "products": "书本投光灯", "follow_up": "3.13：a project of 15 lights\n3.20：灯具类产品他从当地拿货，客户也不关心参数，我给他报价了吸顶灯和聚宝盆，可能是因为价格没优势再加上他上周已经从中国买了货物。\n7.2：客户说感兴趣。等他的反馈，持续跟进。\n7.25：没有反馈。\n8.15：需要5pcs易拉宝样品，但他的客户说没满足起运量所以他还在选品。\n11.01：尝试沟通，但联系不上客户。", "sheet": "重点客户", "status": "重点跟进"}, {"id": 28, "source": "谷歌", "country": "津巴布韦", "name": "Robadana", "title": "", "company": "Must的分销商", "company_type": "", "email": "chivandikarobadana@gmail.com", "phone": "263 71 666 7715", "website": "", "products": "", "follow_up": "7.29：客户对我们的公司和产品很感兴趣，想做代理。\n8.10：客户说想去赞比亚拿易拉宝样品，但是那边没有库存。", "sheet": "重点客户", "status": "重点跟进"}, {"id": 29, "source": "谷歌", "country": "苏丹", "name": "Eltayeb Mustafa", "title": "", "company": "", "company_type": "", "email": "Sudanbusinesscenter@gmail.com", "phone": "249 91 239 5019", "website": "", "products": "", "follow_up": "8.5：客户对我们的公司和产品很感兴趣，想做代理。\n8.6：询价500pcs太阳能路灯。", "sheet": "重点客户", "status": "重点跟进"}, {"id": 30, "source": "谷歌", "country": "苏丹", "name": "Jafar", "title": "", "company": "", "company_type": "", "email": "jafarfidalen@gmail.com", "phone": "249 91 234 7005", "website": "", "products": "储能系统-quotation for 2, 3, 5, 8, and 10 kw.", "follow_up": "8.14：客户说自己是做工程的公司，在找合作伙伴。现有买系统方案作为样品的打算，后期有批量订单（如1000套）。", "sheet": "重点客户", "status": "重点跟进"}, {"id": 31, "source": "谷歌", "country": "南非", "name": "Marcelino", "title": "", "company": "Lighthouse Africa", "company_type": "", "email": "lighthouse.afrik@gmail.com", "phone": "27 65 537 5492", "website": "", "products": "150kw/500kwh系统\n$98,434", "follow_up": "3.27：他在斯威士兰和莫桑比克都有办公室，已邀约客户参加南非展。\n4.2：客户已参加，跟进中，看客户有没有需求。\n6.20：报价了一套系统项目\n7.2：客户已经提交报价等待审核，\n也让我报一下CIF运费。\n7.9：还在等反馈。\n9.3：客户说进度还是很慢，小储能也不感兴趣。", "sheet": "重点客户", "status": "重点跟进"}, {"id": 32, "source": "广交会", "country": "尼日利亚", "name": "Benson o. Salami-0layanju", "title": "", "company": "", "company_type": "", "email": "tvaleducon@yahoo.com", "phone": "234 8164879770", "website": "", "products": "", "follow_up": "收到消息说想要代理，跟进中。", "sheet": "广交会", "status": "广交会"}, {"id": 33, "source": "广交会", "country": "冈比亚", "name": "Sun-Light Electrical", "title": "", "company": "", "company_type": "", "email": "sunlightelectrical0@gmail.com", "phone": "220 299 5908", "website": "", "products": "", "follow_up": "", "sheet": "广交会", "status": "广交会"}, {"id": 34, "source": "广交会", "country": "埃及", "name": "", "title": "", "company": "SUN POWER", "company_type": "", "email": "M.arafat@solarsunpower.net", "phone": "20 10 16111348", "website": "", "products": "", "follow_up": "", "sheet": "广交会", "status": "广交会"}, {"id": 35, "source": "广交会", "country": "尼日利亚", "name": "", "title": "", "company": "", "company_type": "", "email": "", "phone": "1 (605) 923-8063", "website": "", "products": "", "follow_up": "已报价17万系统方案，客户6月第一周准备去工厂谈业务。\n他没有搞定他的客户，以至于我好几次邀约去工厂他都不感兴趣。", "sheet": "广交会", "status": "广交会"}, {"id": 36, "source": "广交会", "country": "多哥", "name": "Camille", "title": "", "company": "", "company_type": "", "email": "espoir_serie2006@yahoo.fr", "phone": "228 90 92 68 49", "website": "", "products": "", "follow_up": "电话沟通过，客户想先买（免费）样品，跟进中。", "sheet": "广交会", "status": "广交会"}, {"id": 37, "source": "广交会", "country": "尼日利亚/美国", "name": "Francis", "title": "", "company": "", "company_type": "", "email": "Onukogu78@gmail.com", "phone": "1 (973) 393-1955", "website": "", "products": "", "follow_up": "客户刚刚开始这个业务，选品中。", "sheet": "广交会", "status": "广交会"}, {"id": 38, "source": "广交会", "country": "澳大利亚", "name": "Rich CEO SOULMATE", "title": "", "company": "", "company_type": "", "email": "Richmonds@soulmatecare.com.au", "phone": "", "website": "", "products": "", "follow_up": "给客户报价了215度储能柜报价", "sheet": "广交会", "status": "广交会"}, {"id": 39, "source": "广交会", "country": "德国", "name": "Chris", "title": "", "company": "", "company_type": "", "email": "landryk3@yahoo.de", "phone": "49 177 3239192", "website": "", "products": "", "follow_up": "已计算黑熊样品的运费送到德国，等待客户确认。\n客户也来了广交会，但没有下单，一直在对比。", "sheet": "广交会", "status": "广交会"}, {"id": 40, "source": "广交会", "country": "喀麦隆", "name": "POUASSI DEUGOUE", "title": "", "company": "说回美国的时候再建立", "company_type": "", "email": "wilfrid.pouassi@gmail.com", "phone": "19177550699.0", "website": "", "products": "", "follow_up": "5kw/10kwh堆电宝系统17000rmb", "sheet": "广交会", "status": "广交会"}, {"id": 41, "source": "广交会", "country": "菲律宾", "name": "DPX Solar Power Co.", "title": "", "company": "https://www.facebook.com/DPXsolarpowerco/", "company_type": "", "email": "phrtmarketing@gmail.com", "phone": "63 915 488 1914", "website": "", "products": "", "follow_up": "", "sheet": "广交会", "status": "广交会"}, {"id": 42, "source": "广交会", "country": "菲律宾", "name": "Magnus Renewable Tech. Corp.", "title": "", "company": "https://magnusenergy.ph/", "company_type": "", "email": "inquiry.magnuscorp@gmail.com", "phone": "63 917 142 8015", "website": "", "products": "", "follow_up": "", "sheet": "广交会", "status": "广交会"}, {"id": 43, "source": "广交会", "country": "菲律宾", "name": "Solar Pro Tech Solutions Co.", "title": "", "company": "https://www.facebook.com/profile.php?id=100063966546665#", "company_type": "", "email": "", "phone": "63 960 267 2532", "website": "", "products": "", "follow_up": "", "sheet": "广交会", "status": "广交会"}, {"id": 44, "source": "广交会", "country": "菲律宾", "name": "solardito", "title": "", "company": "https://solardito.com/", "company_type": "", "email": "templatemania@yahoo.com;info@solardito.com\nuesgentrade@gmail.com", "phone": "63 919 0814629", "website": "", "products": "", "follow_up": "", "sheet": "广交会", "status": "广交会"}, {"id": 45, "source": "广交会", "country": "菲律宾", "name": "Triumph Home Depot", "title": "", "company": "www.triumphhomedepot.com", "company_type": "", "email": "marketing@triumphhomedepot.com", "phone": "", "website": "", "products": "", "follow_up": "", "sheet": "广交会", "status": "广交会"}, {"id": 46, "source": "广交会", "country": "津巴布韦", "name": "Lwimba M Chibamba", "title": "CEO", "company": "NILOS INVESTMENTS LTD", "company_type": "", "email": "nilosbelts1@yahoo.com", "phone": "260 967909078", "website": "", "products": "", "follow_up": "客户说有大型政府商业和住宅项目，跟进中。", "sheet": "广交会", "status": "广交会"}, {"id": 47, "source": "广交会", "country": "加纳", "name": "Sunshine Solar company", "title": "", "company": "", "company_type": "", "email": "cksecuritypro@gmail.com", "phone": "", "website": "", "products": "", "follow_up": "有货代，已报价10个手袋系统。", "sheet": "广交会", "status": "广交会"}, {"id": 48, "source": "广交会", "country": "菲律宾", "name": "elmer nicolas", "title": "", "company": "", "company_type": "", "email": "elmernicolas001@gmail.com", "phone": "639563615303", "website": "", "products": "", "follow_up": "客户去了展会，说价格很高，给他报了堆电宝的价格。\n客户觉得我们的产品贵。想要易拉宝有更大的功率。", "sheet": "广交会", "status": "广交会"}, {"id": 49, "source": "广交会", "country": "埃及", "name": "Emad Ghali", "title": "", "company": "", "company_type": "", "email": "", "phone": "20 10 00890021", "website": "", "products": "", "follow_up": "说想做代理，已发目录在选品。", "sheet": "广交会", "status": "广交会"}, {"id": 50, "source": "广交会", "country": "索马里", "name": "llyas", "title": "", "company": "", "company_type": "", "email": "ilyaaskaram1994@gmail.com", "phone": "", "website": "", "products": "", "follow_up": "7.24：收到邮件说想要代理，跟进中。", "sheet": "广交会", "status": "广交会"}, {"id": 51, "source": "业绩预测", "country": "肯尼亚", "name": "Martin", "title": "", "company": "", "company_type": "", "email": "", "phone": "", "website": "", "products": "预估总价(元):8400.0, 预估总价(美金):1200.0", "follow_up": "预估下单日期:失联, 是否确认报价:已确认", "sheet": "业绩预测", "status": "失联", "section": "失联未下单："}, {"id": 52, "source": "业绩预测", "country": "肯尼亚", "name": "Shatly Hassan", "title": "", "company": "", "company_type": "", "email": "", "phone": "", "website": "", "products": "预估总价(元):10144.52, 预估总价(美金):1449.217142857143", "follow_up": "预估下单日期:失联, 是否确认报价:已确认", "sheet": "业绩预测", "status": "失联", "section": "失联未下单："}, {"id": 53, "source": "业绩预测", "country": "南非", "name": "Marcelino", "title": "", "company": "", "company_type": "", "email": "", "phone": "", "website": "", "products": "预估总价(元):689041.0, 预估总价(美金):98434.42857142857", "follow_up": "预估下单日期:失联, 是否确认报价:已确认", "sheet": "业绩预测", "status": "失联", "section": "失联未下单："}, {"id": 54, "source": "业绩预测", "country": "埃塞", "name": "Selamawit", "title": "", "company": "", "company_type": "", "email": "", "phone": "", "website": "", "products": "预估总价(元):738598.0, 预估总价(美金):105514.0", "follow_up": "预估下单日期:失联, 是否确认报价:已确认", "sheet": "业绩预测", "status": "失联", "section": "失联未下单："}, {"id": 55, "source": "业绩预测", "country": "德国", "name": "Chris", "title": "", "company": "", "company_type": "", "email": "", "phone": "", "website": "", "products": "预估总价(元):2690.0, 预估总价(美金):384.2857142857143", "follow_up": "预估下单日期:2026.3.20, 是否确认报价:已确认", "sheet": "业绩预测", "status": "跟进中", "section": "3月预测："}, {"id": 56, "source": "业绩预测", "country": "刚果布", "name": "Christ OYERI", "title": "", "company": "", "company_type": "", "email": "", "phone": "", "website": "", "products": "预估总价(元):35000.0, 预估总价(美金):5000.0", "follow_up": "预估下单日期:2026.3.20, 是否确认报价:已确认", "sheet": "业绩预测", "status": "跟进中", "section": "3月预测："}, {"id": 57, "source": "业绩预测", "country": "南非", "name": "Timothy Dube", "title": "", "company": "", "company_type": "", "email": "", "phone": "", "website": "", "products": "预估总价(元):4038.02, 预估总价(美金):576.86", "follow_up": "预估下单日期:2026.3.20, 是否确认报价:已确认", "sheet": "业绩预测", "status": "跟进中", "section": "3月预测："}, {"id": 58, "source": "业绩预测", "country": "埃及", "name": "Eng.Omar Osama", "title": "", "company": "", "company_type": "", "email": "", "phone": "", "website": "", "products": "预估总价(元):14000.0, 预估总价(美金):2000.0", "follow_up": "预估下单日期:2026.3.20, 是否确认报价:已确认", "sheet": "业绩预测", "status": "跟进中", "section": "3月预测："}];
+const PRICES = [{"brand": "Solarthon", "products": [{"model": "STN10212", "prices": {"1-50pcs": 84.86}}, {"model": "STN15224", "prices": {"1-50pcs": 96.57}}, {"model": "STN20212", "prices": {"1-50pcs": 126.14}}, {"model": "STN30224", "prices": {"1-50pcs": 134.0}}, {"model": "STKM-10212", "prices": {"1-50pcs": 142.54}}, {"model": "STKM-20224", "prices": {"1-50pcs": 260.28}}, {"model": "STKM-30248", "prices": {"1-50pcs": 278.87}}, {"model": "STKM-50248", "prices": {"1-50pcs": 415.21}}, {"model": "STKH-30224", "prices": {"1-50pcs": 216.86}}, {"model": "STKH-50248", "prices": {"1-50pcs": 279.71}}, {"model": "THON-5.6KW-01P", "prices": {"1-50pcs": 339.29}}, {"model": "THON-8KW-01P", "prices": {"1-50pcs": 553.57}}, {"model": "THON-10KW-01P", "prices": {"1-50pcs": 857.14}}, {"model": "THON-11KW-01P", "prices": {"1-50pcs": 607.14}}, {"model": "THON-12KW-01P", "prices": {"1-50pcs": 910.71}}, {"model": "DQ1205A3K", "prices": {"1-50pcs": 214.29}}, {"model": "DQ1205B5K", "prices": {"1-50pcs": 371.43}}, {"model": "DQ1205C10K", "prices": {"1-50pcs": 700.0}}]}, {"brand": "Techfine", "products": [{"model": "GD3024EMH", "prices": {"1-50pcs": 218.0, "100-200pcs": 211.0, "300-500pcs": 204.0}}, {"model": "GD3024JMH", "prices": {"1-50pcs": 225.0, "100-200pcs": 218.0, "300-500pcs": 211.0}}, {"model": "GD3624JMH", "prices": {"1-50pcs": 239.0, "100-200pcs": 228.0, "300-500pcs": 223.0}}, {"model": "GD5548JMH", "prices": {"1-50pcs": 254.0, "100-200pcs": 242.0, "300-500pcs": 237.0}}, {"model": "GD6248JMH", "prices": {"1-50pcs": 268.0, "100-200pcs": 256.0, "300-500pcs": 251.0}}, {"model": "GD8648MH", "prices": {"1-50pcs": 549.0, "100-200pcs": 521.0, "300-500pcs": 493.0}}, {"model": "GD11048MH", "prices": {"1-50pcs": 577.0, "100-200pcs": 549.0, "300-500pcs": 521.0}}]}, {"brand": "SRNE", "products": [{"model": "SEI-6K-SP", "prices": {"1-199pcs": 777.0}}, {"model": "SPI-10K-SP", "prices": {"1-199pcs": 983.0}}, {"model": "SEI-10K-SP", "prices": {"1-199pcs": 1458.0}}, {"model": "SEI-12K-SP", "prices": {"1-199pcs": 1458.0}}]}, {"brand": "MUST", "products": [{"model": "PV18-5248 PRO", "prices": {"1-19pcs": 330.0}}, {"model": "PV19-8048 EXP", "prices": {"1-19pcs": 450.0}}, {"model": "PV19-10048 EXP", "prices": {"1-19pcs": 470.0}}, {"model": "PV19-12048 EXP", "prices": {"1-19pcs": 520.0}}]}, {"brand": "TOP ONE POWER Technology", "products": [{"model": "inverter-12v 1kw", "prices": {"1-50pcs": 79.25}}, {"model": "inverter-24v 1.5kw", "prices": {"1-50pcs": 91.76}}, {"model": "inverter-12v 2kw", "prices": {"1-50pcs": 116.78}}, {"model": "inverter-24v 3.2kw", "prices": {"1-50pcs": 125.13}}, {"model": "inverter-24v 4.2kw", "prices": {"1-50pcs": 166.83}}, {"model": "inverter-48v 6.2kw", "prices": {"1-50pcs": 198.81}}, {"model": "inverter-48v 8.2kw", "prices": {"1-50pcs": 350.35}}, {"model": "inverter-48v 10.2kw", "prices": {"1-50pcs": 383.72}}]}];
+// === JS_START ===
 (function(){
-  const saved = localStorage.getItem('solarthon_theme') || 'light';
-  document.documentElement.setAttribute('data-theme', saved);
-})();
+'use strict';
 
-// ============== STATS ==============
+// --- Status config ---
+const STATUS_ORDER = ['已成交','重点跟进','跟进中','潜在','广交会','失联','埃塞项目'];
+const STATUS_COLORS = {
+  '已成交':'#2ed573','重点跟进':'#00d4aa','跟进中':'#3498db',
+  '潜在':'#9b59b6','广交会':'#ff8c42','失联':'#ff4757','埃塞项目':'#f1c40f'
+};
 
+// --- Header date ---
+document.getElementById('headerDate').textContent = new Date().toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
+
+// --- Stats ---
 function renderStats(){
-  const total = customers.length;
-  const active = customers.filter(c=>!['已成交','已丢单'].includes(c.status)).length;
-  const won = customers.filter(c=>c.status==='已成交').length;
-  const lost = customers.filter(c=>c.status==='已丢单').length;
-  const recent = customers.filter(c=>{
-    const d = new Date(c.updated);
-    const weekAgo = new Date(Date.now()-7*86400000);
-    return d > weekAgo;
-  }).length;
-  const conversion = total > 0 ? ((won/(won+lost||1))*100).toFixed(0) : 0;
+  const bar = document.getElementById('statsBar');
+  const statusCounts = {};
+  STATUS_ORDER.forEach(s => statusCounts[s] = 0);
+  const countries = new Set();
+  CUSTOMERS.forEach(c => {
+    statusCounts[c.status] = (statusCounts[c.status]||0) + 1;
+    countries.add(c.country);
+  });
+  let html = `<div class="stat-card"><div class="stat-num">${CUSTOMERS.length}</div><div class="stat-label">Total Customers</div></div>`;
+  html += `<div class="stat-card"><div class="stat-num">${countries.size}</div><div class="stat-label">Countries</div></div>`;
+  STATUS_ORDER.forEach(s => {
+    if(statusCounts[s]){
+      html += `<div class="stat-card"><div class="stat-num" style="color:${STATUS_COLORS[s]}">${statusCounts[s]}</div><div class="stat-label">${s}</div></div>`;
+    }
+  });
+  bar.innerHTML = html;
+}
+renderStats();
 
-  document.getElementById('statsGrid').innerHTML = `
-    <div class="stat-card fade-in">
-      <div class="stat-icon blue">👥</div>
-      <div class="stat-value">${total}</div>
-      <div class="stat-label">全部客户</div>
-    </div>
-    <div class="stat-card fade-in">
-      <div class="stat-icon orange">🔥</div>
-      <div class="stat-value">${active}</div>
-      <div class="stat-label">活跃商机</div>
-    </div>
-    <div class="stat-card fade-in">
-      <div class="stat-icon green">✅</div>
-      <div class="stat-value">${won}</div>
-      <div class="stat-label">已成交</div>
-      <div class="stat-change" style="color:var(--success)">转化率 ${conversion}%</div>
-    </div>
-    <div class="stat-card fade-in">
-      <div class="stat-icon purple">📅</div>
-      <div class="stat-value">${recent}</div>
-      <div class="stat-label">本周活跃</div>
-    </div>
-    <div class="stat-card fade-in">
-      <div class="stat-icon red">❌</div>
-      <div class="stat-value">${lost}</div>
-      <div class="stat-label">已丢单</div>
-    </div>
-  `;
-  document.getElementById('countTable').textContent = total;
-  document.getElementById('countKanban').textContent = active;
+// --- Filters ---
+function populateFilters(){
+  const statuses = [...new Set(CUSTOMERS.map(c=>c.status))];
+  const sources = [...new Set(CUSTOMERS.map(c=>c.source))];
+  const countries = [...new Set(CUSTOMERS.map(c=>c.country))].sort();
+  const fStatus = document.getElementById('filterStatus');
+  const fSource = document.getElementById('filterSource');
+  const fCountry = document.getElementById('filterCountry');
+  statuses.forEach(s => { const o=document.createElement('option'); o.value=s; o.textContent=s; fStatus.appendChild(o); });
+  sources.forEach(s => { const o=document.createElement('option'); o.value=s; o.textContent=s; fSource.appendChild(o); });
+  countries.forEach(s => { const o=document.createElement('option'); o.value=s; o.textContent=s; fCountry.appendChild(o); });
+}
+populateFilters();
+
+// --- Table ---
+let currentSort = {key:'status', asc:true};
+let filtered = [...CUSTOMERS];
+
+function getLastFollowup(text){
+  if(!text) return '-';
+  const lines = text.split('\n').filter(l=>l.trim());
+  return lines[lines.length-1] || '-';
 }
 
-// ============== TABLE ==============
-
-function escapeHtml(str){
-  if (!str) return '';
-  const div = document.createElement('div');
-  div.textContent = str;
-  return div.innerHTML;
-}
-
-function statusBadge(status){
-  return `<span class="badge ${STAGE_COLORS[status]||'badge-lead'}">${STAGE_ICONS[status]||''} ${escapeHtml(status)}</span>`;
+function escHtml(s){
+  if(!s) return '';
+  const d=document.createElement('div'); d.textContent=s; return d.innerHTML;
 }
 
 function renderTable(){
-  const search = (document.getElementById('searchInput').value || '').toLowerCase();
-  const filterStatus = document.getElementById('filterStatus').value;
-  const filterCountry = document.getElementById('filterCountry').value;
+  const tbody = document.getElementById('tableBody');
+  const search = document.getElementById('searchInput').value.toLowerCase();
+  const fStatus = document.getElementById('filterStatus').value;
+  const fSource = document.getElementById('filterSource').value;
+  const fCountry = document.getElementById('filterCountry').value;
 
-  let filtered = customers.filter(c => {
-    if (filterStatus !== 'all' && c.status !== filterStatus) return false;
-    if (filterCountry !== 'all' && c.country !== filterCountry) return false;
-    if (search){
-      const hay = (c.name+' '+c.company+' '+c.country+' '+c.email+' '+c.source).toLowerCase();
-      if (!hay.includes(search)) return false;
+  filtered = CUSTOMERS.filter(c => {
+    if(fStatus && c.status !== fStatus) return false;
+    if(fSource && c.source !== fSource) return false;
+    if(fCountry && c.country !== fCountry) return false;
+    if(search){
+      const hay = (c.name+' '+c.company+' '+c.country+' '+c.email+' '+(c.products||'')).toLowerCase();
+      if(!hay.includes(search)) return false;
     }
     return true;
   });
 
   // Sort
+  const sk = currentSort.key;
   filtered.sort((a,b) => {
-    let va = a[sortField] || '';
-    let vb = b[sortField] || '';
-    if (typeof va === 'string') { va = va.toLowerCase(); vb = vb.toLowerCase(); }
-    if (va < vb) return sortDir === 'asc' ? -1 : 1;
-    if (va > vb) return sortDir === 'asc' ? 1 : -1;
+    let va = a[sk]||'', vb = b[sk]||'';
+    if(sk==='status'){
+      va = STATUS_ORDER.indexOf(va); vb = STATUS_ORDER.indexOf(vb);
+      if(va===-1) va=99; if(vb===-1) vb=99;
+    } else {
+      va = va.toString().toLowerCase(); vb = vb.toString().toLowerCase();
+    }
+    if(va < vb) return currentSort.asc ? -1 : 1;
+    if(va > vb) return currentSort.asc ? 1 : -1;
     return 0;
   });
 
-  const tbody = document.getElementById('tableBody');
-  const empty = document.getElementById('emptyTable');
-
-  if (filtered.length === 0){
-    tbody.innerHTML = '';
-    empty.style.display = 'block';
-  } else {
-    empty.style.display = 'none';
-    tbody.innerHTML = filtered.map(c => `
-      <tr>
-        <td><span class="cell-name" onclick="openDetail(${c.id})">${escapeHtml(c.name)}</span></td>
-        <td>${escapeHtml(c.company)||'—'}</td>
-        <td>${escapeHtml(c.country)}</td>
-        <td class="cell-status">${statusBadge(c.status)}</td>
-        <td>${escapeHtml(c.source)||'—'}</td>
-        <td style="font-family:var(--mono);font-size:.8rem;color:var(--text2)">${c.updated||'—'}</td>
-        <td class="cell-actions">
-          <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();openEditModal(${c.id})" title="编辑">✏️</button>
-          <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();deleteCustomer(${c.id})" title="删除" style="color:var(--danger)">🗑️</button>
-        </td>
-      </tr>
-    `).join('');
-  }
-
-  // Update country filter
-  const countries = [...new Set(customers.map(c=>c.country))].sort();
-  const sel = document.getElementById('filterCountry');
-  sel.innerHTML = '<option value="all">全部国家</option>' + countries.map(c=>`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
-  sel.value = filterCountry;
-
-  renderStats();
+  tbody.innerHTML = filtered.map((c,i) => `
+    <tr data-idx="${i}">
+      <td><span class="badge badge-${c.status}">${c.status}</span></td>
+      <td>${escHtml(c.name)||'<span style="color:var(--text3)">N/A</span>'}</td>
+      <td>${escHtml(c.company)||'-'}</td>
+      <td>${escHtml(c.country)}</td>
+      <td>${escHtml(c.source)}</td>
+      <td class="cell-products" title="${escHtml(c.products)}">${escHtml(c.products)||'-'}</td>
+      <td class="cell-followup" title="${escHtml(getLastFollowup(c.follow_up))}">${escHtml(getLastFollowup(c.follow_up))}</td>
+    </tr>
+  `).join('');
 }
+renderTable();
 
-function sortTable(field){
-  if (sortField === field) sortDir = sortDir === 'asc' ? 'desc' : 'asc';
-  else { sortField = field; sortDir = 'asc'; }
-  renderTable();
-}
+// --- Filter events ---
+document.getElementById('searchInput').addEventListener('input', renderTable);
+document.getElementById('filterStatus').addEventListener('change', renderTable);
+document.getElementById('filterSource').addEventListener('change', renderTable);
+document.getElementById('filterCountry').addEventListener('change', renderTable);
 
-// ============== KANBAN ==============
-
-function renderKanban(){
-  const board = document.getElementById('kanbanBoard');
-  board.innerHTML = STAGES.map(stage => {
-    const items = customers.filter(c => c.status === stage);
-    return `
-      <div class="kanban-col fade-in">
-        <div class="kanban-col-header">
-          <h3>${STAGE_ICONS[stage]} ${stage}</h3>
-          <span class="kanban-col-count">${items.length}</span>
-        </div>
-        ${items.length === 0 ? '<div class="kanban-empty">暂无客户</div>' : items.map(c => `
-          <div class="kanban-card" onclick="openDetail(${c.id})">
-            <div class="card-company">${escapeHtml(c.company||c.name)}</div>
-            <div class="card-name">${escapeHtml(c.name)}</div>
-            <div class="card-meta">
-              <span class="card-country">📍 ${escapeHtml(c.country)}</span>
-              <span>${escapeHtml(c.source||'')}</span>
-            </div>
-          </div>
-        `).join('')}
-      </div>
-    `;
-  }).join('');
-}
-
-// Apply quick stage change from kanban (context menu or drag simplified)
-function moveCustomer(id, newStatus){
-  const c = customers.find(x=>x.id===id);
-  if (c) {
-    c.status = newStatus;
-    c.updated = new Date().toISOString().slice(0,10);
-    saveData();
-    renderAll();
-    toast(`✅ ${c.name} → ${newStatus}`);
-  }
-}
-
-// ============== PIPELINE ==============
-
-function renderPipeline(){
-  const stageCounts = {};
-  STAGES.forEach(s => { stageCounts[s] = customers.filter(c=>c.status===s).length; });
-  const max = Math.max(...Object.values(stageCounts), 1);
-  const colors = ['#7c3aed','#2563eb','#d97706','#f97316','#059669','#dc2626'];
-
-  document.getElementById('pipelineChart').innerHTML = STAGES.map((stage,i) => {
-    const count = stageCounts[stage];
-    const pct = (count/max*100).toFixed(1);
-    return `<div class="pipeline-item">
-      <div class="pipeline-stage">${STAGE_ICONS[stage]} ${stage}</div>
-      <div class="pipeline-bar-wrap"><div class="pipeline-bar" style="width:${pct}%;background:${colors[i]}">${count}</div></div>
-      <div class="pipeline-count">${count}</div>
-    </div>`;
-  }).join('');
-
-  // Region chart
-  const regions = {};
-  customers.forEach(c => { regions[c.country] = (regions[c.country]||0)+1; });
-  const sorted = Object.entries(regions).sort((a,b)=>b[1]-a[1]);
-  const maxR = sorted[0]?.[1] || 1;
-
-  document.getElementById('regionChart').innerHTML = sorted.map(([country,count]) => {
-    const pct = (count/maxR*100).toFixed(0);
-    return `<div class="region-row">
-      <div class="region-label">${escapeHtml(country)}</div>
-      <div class="region-bar-wrap"><div class="region-bar" style="width:${pct}%">${count}</div></div>
-    </div>`;
-  }).join('');
-}
-
-// ============== FOLLOWUP TIMELINE ==============
-
-function renderFollowups(){
-  const allFollowups = [];
-  customers.forEach(c => {
-    (c.followup || []).forEach(f => {
-      allFollowups.push({...f, customerName: c.name, customerId: c.id, company: c.company});
+// --- Sort ---
+document.querySelectorAll('.customer-table th[data-sort]').forEach(th => {
+  th.addEventListener('click', function(){
+    const key = this.dataset.sort;
+    if(currentSort.key === key) currentSort.asc = !currentSort.asc;
+    else { currentSort.key = key; currentSort.asc = true; }
+    // Update arrows
+    document.querySelectorAll('.customer-table th[data-sort]').forEach(h => {
+      const arrow = h.querySelector('.sort-arrow');
+      if(arrow) arrow.remove();
     });
+    const arrow = document.createElement('span');
+    arrow.className = 'sort-arrow';
+    arrow.textContent = currentSort.asc ? ' \u25B2' : ' \u25BC';
+    this.appendChild(arrow);
+    renderTable();
   });
-  allFollowups.sort((a,b) => b.date.localeCompare(a.date));
+});
 
-  document.getElementById('followupTimeline').innerHTML = allFollowups.slice(0,30).map(f => `
-    <div class="timeline-item">
-      <div class="timeline-date">📅 ${f.date}</div>
-      <div class="timeline-content">
-        <strong style="color:var(--primary);cursor:pointer" onclick="openDetail(${f.customerId})">${escapeHtml(f.customerName)}</strong>
-        ${f.company ? ` · ${escapeHtml(f.company)}` : ''}
-        <br>${escapeHtml(f.note)}
-      </div>
-    </div>
-  `).join('') || '<p style="color:var(--text3)">暂无跟进记录</p>';
+// --- Row click -> Modal ---
+document.getElementById('tableBody').addEventListener('click', function(e){
+  const tr = e.target.closest('tr');
+  if(!tr) return;
+  const idx = parseInt(tr.dataset.idx);
+  const c = filtered[idx];
+  if(!c) return;
+  showDetail(c);
+});
+
+function formatFollowup(text){
+  if(!text) return '<p style="color:var(--text3)">No follow-up records</p>';
+  const lines = text.split('\n').filter(l=>l.trim());
+  return lines.map(line => {
+    // Highlight date patterns like 2.20: or 02.24: or 7.2:
+    const highlighted = escHtml(line).replace(/^(\d{1,2}\.\d{1,2})[：:]/,'<span class="followup-date">$1</span>：');
+    return `<div class="followup-entry">${highlighted}</div>`;
+  }).join('');
 }
 
-// ============== DETAIL PANEL ==============
-
-function openDetail(id){
-  const c = customers.find(x=>x.id===id);
-  if (!c) return;
-
-  document.getElementById('detailPanel').innerHTML = `
-    <div class="detail-header">
-      <div>
-        <h3 style="font-size:1.1rem">${escapeHtml(c.name)}</h3>
-        <span style="font-size:.8rem;color:var(--text2)">${escapeHtml(c.company||'')}</span>
-      </div>
-      <button class="btn btn-ghost btn-icon" onclick="closeDetail()">✕</button>
+function showDetail(c){
+  const isHidden = c.status === '已成交';
+  const mc = document.getElementById('modalContent');
+  mc.innerHTML = `
+    <h2>${escHtml(c.name)||'Unknown'} <span class="badge badge-${c.status}" style="font-size:.8rem;vertical-align:middle;margin-left:8px">${c.status}</span></h2>
+    <div class="modal-subtitle">${escHtml(c.company)||'No company'} ${c.company_type ? '('+escHtml(c.company_type)+')' : ''} &mdash; ${escHtml(c.country)}</div>
+    <div class="info-grid">
+      <div class="info-item"><div class="info-label">Title</div><div class="info-value">${escHtml(c.title)||'-'}</div></div>
+      <div class="info-item"><div class="info-label">Source</div><div class="info-value">${escHtml(c.source)}</div></div>
+      <div class="info-item"><div class="info-label">Email</div><div class="info-value">${isHidden ? '<span style="color:var(--red)">'+escHtml(c.email)+'</span>' : escHtml(c.email)||'-'}</div></div>
+      <div class="info-item"><div class="info-label">Phone</div><div class="info-value">${isHidden ? '<span style="color:var(--red)">'+escHtml(c.phone)+'</span>' : escHtml(c.phone)||'-'}</div></div>
+      <div class="info-item"><div class="info-label">Website</div><div class="info-value">${isHidden ? '<span style="color:var(--red)">'+escHtml(c.website)+'</span>' : (c.website ? '<a href="'+escHtml(c.website)+'" target="_blank" style="color:var(--teal)">'+escHtml(c.website)+'</a>' : '-')}</div></div>
+      <div class="info-item"><div class="info-label">Sheet</div><div class="info-value">${escHtml(c.sheet)||'-'}</div></div>
+      ${c.section ? '<div class="info-item"><div class="info-label">Section</div><div class="info-value">'+escHtml(c.section)+'</div></div>' : ''}
+      <div class="info-item" style="grid-column:1/-1"><div class="info-label">Products</div><div class="info-value">${escHtml(c.products)||'-'}</div></div>
     </div>
-    <div class="detail-body">
-      ${statusBadge(c.status)}
-      <div style="margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:16px">
-        <div class="detail-field"><div class="detail-label">📧 邮箱</div><div class="detail-value">${escapeHtml(c.email)||'—'}</div></div>
-        <div class="detail-field"><div class="detail-label">📞 电话</div><div class="detail-value">${escapeHtml(c.phone)||'—'}</div></div>
-        <div class="detail-field"><div class="detail-label">🌍 国家</div><div class="detail-value">${escapeHtml(c.country)}</div></div>
-        <div class="detail-field"><div class="detail-label">📌 来源</div><div class="detail-value">${escapeHtml(c.source)||'—'}</div></div>
-        <div class="detail-field" style="grid-column:1/-1"><div class="detail-label">📦 意向产品</div><div class="detail-value">${escapeHtml(c.products)||'—'}</div></div>
-      </div>
-
-      <div style="margin-top:24px">
-        <h4 style="font-size:.9rem;margin-bottom:8px;color:var(--text2)">📋 阶段切换</h4>
-        <div style="display:flex;gap:6px;flex-wrap:wrap">
-          ${STAGES.map(s => `<button class="btn btn-sm ${c.status===s?'btn-primary':'btn-outline'}" onclick="moveCustomer(${c.id},'${s}')">${STAGE_ICONS[s]} ${s}</button>`).join('')}
-        </div>
-      </div>
-
-      <div style="margin-top:24px">
-        <h4 style="font-size:.9rem;margin-bottom:12px;color:var(--text2)">📝 跟进记录</h4>
-        <div class="timeline">
-          ${(c.followup||[]).slice().reverse().map(f => `
-            <div class="timeline-item">
-              <div class="timeline-date">${f.date}</div>
-              <div class="timeline-content">${escapeHtml(f.note)}</div>
-            </div>
-          `).join('') || '<p style="color:var(--text3);font-size:.82rem">暂无跟进记录</p>'}
-        </div>
-        <div style="margin-top:12px;display:flex;gap:8px">
-          <input type="date" id="followupDate" value="${new Date().toISOString().slice(0,10)}" style="background:var(--bg);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:var(--radius-sm);font-family:var(--font);font-size:.82rem">
-          <input type="text" id="followupNote" placeholder="添加跟进备注..." style="flex:1;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:var(--radius-sm);font-family:var(--font);font-size:.82rem">
-          <button class="btn btn-primary btn-sm" onclick="addFollowup(${c.id})">添加</button>
-        </div>
-      </div>
-
-      <div class="detail-actions">
-        <button class="btn btn-outline btn-sm" onclick="closeDetail();openEditModal(${c.id})">✏️ 编辑</button>
-        <button class="btn btn-danger btn-sm" onclick="closeDetail();deleteCustomer(${c.id})">🗑️ 删除</button>
-      </div>
+    <div class="followup-section">
+      <h3>Follow-up History</h3>
+      ${formatFollowup(c.follow_up)}
     </div>
   `;
-
-  document.getElementById('detailPanel').classList.add('open');
-  document.getElementById('detailOverlay').classList.add('open');
-}
-
-function closeDetail(){
-  document.getElementById('detailPanel').classList.remove('open');
-  document.getElementById('detailOverlay').classList.remove('open');
-}
-
-function addFollowup(id){
-  const c = customers.find(x=>x.id===id);
-  if (!c) return;
-  const date = document.getElementById('followupDate').value;
-  const note = document.getElementById('followupNote').value.trim();
-  if (!note) return;
-  c.followup = c.followup || [];
-  c.followup.push({date, note});
-  c.updated = date;
-  saveData();
-  renderAll();
-  openDetail(id);
-  toast('✅ 跟进记录已添加');
-}
-
-// ============== MODAL ==============
-
-function openAddModal(){
-  editingId = null;
-  document.getElementById('modalTitle').textContent = '新增客户';
-  document.getElementById('modalBody').innerHTML = getFormHTML({});
   document.getElementById('modalOverlay').classList.add('open');
 }
 
-function openEditModal(id){
-  const c = customers.find(x=>x.id===id);
-  if (!c) return;
-  editingId = id;
-  document.getElementById('modalTitle').textContent = '编辑客户';
-  document.getElementById('modalBody').innerHTML = getFormHTML(c);
-  document.getElementById('modalOverlay').classList.add('open');
-}
+document.getElementById('modalClose').addEventListener('click', () => document.getElementById('modalOverlay').classList.remove('open'));
+document.getElementById('modalOverlay').addEventListener('click', function(e){
+  if(e.target === this) this.classList.remove('open');
+});
+document.addEventListener('keydown', e => { if(e.key==='Escape') document.getElementById('modalOverlay').classList.remove('open'); });
 
-function getFormHTML(data){
-  return `
-    <div class="form-group"><label>客户姓名 *</label><input id="fname" value="${escapeHtml(data.name||'')}"></div>
-    <div class="form-group"><label>公司名称</label><input id="fcompany" value="${escapeHtml(data.company||'')}"></div>
-    <div class="form-group"><label>国家 *</label><input id="fcountry" value="${escapeHtml(data.country||'')}" placeholder="如：尼日利亚"></div>
-    <div class="form-group"><label>邮箱</label><input id="femail" type="email" value="${escapeHtml(data.email||'')}"></div>
-    <div class="form-group"><label>电话</label><input id="fphone" value="${escapeHtml(data.phone||'')}"></div>
-    <div class="form-group"><label>来源渠道</label>
-      <select id="fsource">
-        ${['谷歌','展会','LinkedIn','公海','客户推荐','阿里巴巴','其他'].map(s=>`<option value="${s}" ${data.source===s?'selected':''}>${s}</option>`).join('')}
-      </select>
-    </div>
-    <div class="form-group"><label>当前阶段</label>
-      <select id="fstatus">
-        ${STAGES.map(s=>`<option value="${s}" ${data.status===s?'selected':''}>${STAGE_ICONS[s]} ${s}</option>`).join('')}
-      </select>
-    </div>
-    <div class="form-group full-width"><label>意向产品</label><input id="fproducts" value="${escapeHtml(data.products||'')}" placeholder="如：太阳能板, 逆变器"></div>
-    <div class="form-group full-width"><label>初始备注</label><textarea id="fnote" placeholder="首次接触的备注信息...">${escapeHtml(data.followup&&data.followup[0]?data.followup[0].note:'')}</textarea></div>
-    <div style="grid-column:1/-1;display:flex;gap:10px;justify-content:flex-end;margin-top:8px">
-      <button class="btn btn-outline" onclick="closeModal()">取消</button>
-      <button class="btn btn-primary" onclick="saveCustomer()">💾 保存</button>
-    </div>
-  `;
-}
-
-function closeModal(){
-  document.getElementById('modalOverlay').classList.remove('open');
-  editingId = null;
-}
-
-function saveCustomer(){
-  const name = document.getElementById('fname').value.trim();
-  const country = document.getElementById('fcountry').value.trim();
-  if (!name || !country) return toast('❌ 客户姓名和国家为必填项', true);
-
-  const data = {
-    name,
-    company: document.getElementById('fcompany').value.trim(),
-    country,
-    email: document.getElementById('femail').value.trim(),
-    phone: document.getElementById('fphone').value.trim(),
-    source: document.getElementById('fsource').value,
-    status: document.getElementById('fstatus').value,
-    products: document.getElementById('fproducts').value.trim(),
-    followup: [],
-    updated: new Date().toISOString().slice(0,10)
-  };
-
-  const note = document.getElementById('fnote').value.trim();
-  if (note) data.followup.push({date: data.updated, note});
-
-  if (editingId){
-    const idx = customers.findIndex(c=>c.id===editingId);
-    if (idx >= 0){
-      data.id = editingId;
-      data.followup = [...(customers[idx].followup||[]), ...data.followup];
-      customers[idx] = data;
-    }
-  } else {
-    data.id = getNextId();
-    customers.push(data);
-  }
-
-  saveData();
-  closeModal();
-  renderAll();
-  toast(`✅ 客户「${data.name}」已保存`);
-}
-
-function deleteCustomer(id){
-  if (!confirm('确定要删除这个客户吗？此操作不可恢复。')) return;
-  customers = customers.filter(c=>c.id!==id);
-  saveData();
-  closeDetail();
-  renderAll();
-  toast('🗑️ 客户已删除');
-}
-
-// ============== CSV IMPORT/EXPORT ==============
-
-function exportCSV(){
-  const headers = ['ID','姓名','公司','国家','邮箱','电话','来源','阶段','产品','最近跟进'];
-  const rows = customers.map(c => [
-    c.id, c.name, c.company||'', c.country, c.email||'', c.phone||'', c.source||'', c.status, c.products||'', c.updated||''
-  ]);
-  const csv = [headers,...rows].map(r=>r.map(v=>`"${(v+'').replace(/"/g,'""')}"`).join(',')).join('\n');
-  const blob = new Blob(['\uFEFF'+csv], {type:'text/csv;charset=utf-8'});
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `solarthon_crm_${new Date().toISOString().slice(0,10)}.csv`;
-  a.click();
-  toast('📥 CSV 已导出');
-}
-
-function importCSV(input){
-  const file = input.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = function(e){
-    try {
-      const text = e.target.result;
-      const lines = text.split('\n').filter(l=>l.trim());
-      if (lines.length < 2) return toast('❌ CSV 格式错误', true);
-      const headers = lines[0].split(',').map(h=>h.replace(/"/g,'').trim());
-      const imported = [];
-      for (let i=1;i<lines.length;i++){
-        const vals = parseCSVLine(lines[i]);
-        if (vals.length < 4) continue;
-        const nameIdx = headers.findIndex(h=>h.includes('姓名')||h.includes('名'));
-        const countryIdx = headers.findIndex(h=>h.includes('国家'));
-        if (nameIdx<0||countryIdx<0) continue;
-        imported.push({
-          id: getNextId() + imported.length,
-          name: vals[nameIdx]||'',
-          company: vals[headers.findIndex(h=>h.includes('公司'))]||'',
-          country: vals[countryIdx]||'',
-          email: vals[headers.findIndex(h=>h.includes('邮箱')||h.includes('mail'))]||'',
-          phone: vals[headers.findIndex(h=>h.includes('电话')||h.includes('phone'))]||'',
-          source: vals[headers.findIndex(h=>h.includes('来源')||h.includes('source'))]||'',
-          status: vals[headers.findIndex(h=>h.includes('阶段')||h.includes('状态')||h.includes('status'))]||'潜在',
-          products: vals[headers.findIndex(h=>h.includes('产品'))]||'',
-          followup: [],
-          updated: new Date().toISOString().slice(0,10)
-        });
-      }
-      if (imported.length === 0) return toast('❌ 未找到有效数据', true);
-      customers = [...customers, ...imported];
-      saveData();
-      renderAll();
-      toast(`📤 成功导入 ${imported.length} 条客户记录`);
-    } catch(err){
-      toast('❌ 导入失败: '+err.message, true);
-    }
-  };
-  reader.readAsText(file, 'UTF-8');
-  input.value = '';
-}
-
-function parseCSVLine(line){
-  const result = [];
-  let current = '';
-  let inQuotes = false;
-  for (let ch of line){
-    if (inQuotes){
-      if (ch === '"'){ inQuotes = false; }
-      else { current += ch; }
-    } else {
-      if (ch === '"'){ inQuotes = true; }
-      else if (ch === ','){ result.push(current.trim()); current = ''; }
-      else { current += ch; }
-    }
-  }
-  result.push(current.trim());
-  return result;
-}
-
-// ============== TOAST ==============
-
-function toast(msg, isError=false){
-  const container = document.getElementById('toastContainer');
-  const el = document.createElement('div');
-  el.className = `toast ${isError?'toast-error':'toast-success'}`;
-  el.textContent = msg;
-  container.appendChild(el);
-  setTimeout(() => { el.remove(); }, 3000);
-}
-
-// ============== TAB SWITCHING ==============
-
-document.querySelectorAll('.nav-tab').forEach(btn => {
+// --- Tabs ---
+document.querySelectorAll('.tab').forEach(btn => {
   btn.addEventListener('click', function(){
-    document.querySelectorAll('.nav-tab').forEach(b=>b.classList.remove('active'));
-    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
     this.classList.add('active');
-    document.getElementById('panel-'+this.dataset.tab).classList.add('active');
-    if (this.dataset.tab === 'kanban') renderKanban();
-    if (this.dataset.tab === 'pipeline') renderPipeline();
-    if (this.dataset.tab === 'followups') renderFollowups();
+    document.getElementById('tab-'+this.dataset.tab).classList.add('active');
   });
 });
 
-// ============== KEYBOARD ==============
-
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { closeDetail(); closeModal(); }
-  if ((e.ctrlKey||e.metaKey) && e.key === 'k') { e.preventDefault(); document.getElementById('searchInput').focus(); }
-  if ((e.ctrlKey||e.metaKey) && e.key === 'n') { e.preventDefault(); openAddModal(); }
-});
-
-// ============== INIT ==============
-
-function renderAll(){
-  renderStats();
-  renderTable();
-  renderKanban();
-  renderPipeline();
-  renderFollowups();
+// --- Country Chart ---
+function renderChart(){
+  const counts = {};
+  CUSTOMERS.forEach(c => { counts[c.country] = (counts[c.country]||0)+1; });
+  const sorted = Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+  const max = sorted[0]?sorted[0][1]:1;
+  const container = document.getElementById('countryChart');
+  container.innerHTML = sorted.map(([country, count]) => {
+    const pct = (count/max*100).toFixed(1);
+    return `<div class="chart-row">
+      <div class="chart-label">${escHtml(country)}</div>
+      <div class="chart-bar-wrap"><div class="chart-bar" style="width:${pct}%"><span>${count}</span></div></div>
+    </div>`;
+  }).join('');
 }
+renderChart();
 
-renderAll();
+// --- Price Comparison ---
+function renderPrices(){
+  const container = document.getElementById('priceContent');
+  container.innerHTML = PRICES.map(brand => {
+    // Collect all price tier keys
+    const allTiers = new Set();
+    brand.products.forEach(p => Object.keys(p.prices).forEach(k => allTiers.add(k)));
+    const tiers = [...allTiers].sort();
+    const headerCells = tiers.map(t => `<th>${escHtml(t)}</th>`).join('');
+    const rows = brand.products.map(p => {
+      const cells = tiers.map(t => `<td>${p.prices[t] !== undefined ? '$'+p.prices[t].toFixed(2) : '-'}</td>`).join('');
+      return `<tr><td style="color:var(--text);font-weight:500;font-family:var(--font)">${escHtml(p.model)}</td>${cells}</tr>`;
+    }).join('');
+    return `<div class="price-brand">
+      <h3>${escHtml(brand.brand)}</h3>
+      <div class="table-wrap">
+        <table class="price-table">
+          <thead><tr><th>Model</th>${headerCells}</tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    </div>`;
+  }).join('');
+}
+renderPrices();
+
+})();
+// === JS_END ===
 </script>
 </body>
 </html>
